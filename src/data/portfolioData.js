@@ -6,11 +6,11 @@ export const initialProfile = {
   timezone: "Asia/Kolkata",
   email: "wani.pankaj227@gmail.com",
   phone: "+91 8600129412",
-   linkedinUrl: "www.linkedin.com/in/pankaj-wani-90524433",
+  linkedinUrl: "https://www.linkedin.com/in/pankaj-wani-90524433",
   freelanceAvailable: true,
   freelanceHeadline: "Available for Freelance: AI-Accelerated Mobile App Builds (iOS & Android)",
   bio: "Senior Mobile App Architect & Team Leader with 14+ years of experience shipping 40+ Android and React Native apps. Combining deep native architecture with AI-driven development workflows to build, modernize, and launch production-ready iOS & Android applications faster—available for freelance MVPs, AI feature integration, and end-to-end builds.",
-  avatarUrl: "/profile.jpeg",
+ avatarUrl: `${import.meta.env.BASE_URL}profile.jpeg`,
   stats: [
     { label: "Years Experience", value: "14+" },
     { label: "Apps Shipped", value: "40+" },
