@@ -17,10 +17,41 @@ export default function ContactSection({ profile }) {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
-    setSubmitted(true);
+
+    setSending(true);
+    setError('');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '02a08cf8-9219-48da-b728-2e2b94ccfce7',
+          subject: `New Freelance Inquiry (${form.engagement}) from ${form.name}`,
+          from_name: form.name,
+          email: form.email,
+          engagement_type: form.engagement,
+          message: form.message,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        setError('Could not send message right now. Please try again or email directly.');
+      }
+    } catch {
+      setError('Network error. Please try again or email directly.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
