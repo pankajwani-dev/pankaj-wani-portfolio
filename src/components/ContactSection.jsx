@@ -4,6 +4,8 @@ import { Mail, Phone, Copy, Check, Send, Briefcase, Linkedin, ExternalLink } fro
 export default function ContactSection({ profile }) {
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -107,7 +109,7 @@ export default function ContactSection({ profile }) {
                   <span className="flex items-center gap-3">
                     <Linkedin className="w-4 h-4 text-[#0A66C2]" />
                     <span className="font-medium group-hover:text-[#0A66C2] dark:group-hover:text-sky-400 transition-colors">
-                      LinkedIn Profile
+                      LinkedIn Public Profile
                     </span>
                   </span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0A66C2]" />
@@ -120,9 +122,9 @@ export default function ContactSection({ profile }) {
             {submitted ? (
               <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-3">
                 <Check className="w-10 h-10 text-emerald-500 mx-auto" />
-                <h4 className="text-xl font-bold">Inquiry Received</h4>
+                <h4 className="text-xl font-bold">Inquiry Sent</h4>
                 <p className="text-sm text-slate-600 dark:text-slate-300">
-                  Thank you, {form.name}. Your freelance inquiry has been recorded—Pankaj will respond within 24 hours.
+                  Thank you, {form.name}. Your freelance inquiry has been delivered—Pankaj will respond within 24 hours.
                 </p>
                 <button
                   onClick={() => {
@@ -171,10 +173,10 @@ export default function ContactSection({ profile }) {
                     onChange={(e) => setForm({ ...form, engagement: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-indigo-500"
                   >
-                    <option>Freelance App Build (MVP / Full Product)</option>
+                    <option>AI-Accelerated App Build (Rapid MVP / Full Product)</option>
+                    <option>AI Feature & LLM Integration into Existing App</option>
                     <option>React Native / Android Feature Sprint</option>
-                    <option>AI Integration & App Modernization</option>
-                    {/* <option>Technical Consulting / Code Audit</option> */}
+                    {/* <option>Technical Consulting / Architecture Audit</option> */}
                   </select>
                 </div>
 
@@ -190,12 +192,17 @@ export default function ContactSection({ profile }) {
                   />
                 </div>
 
+                {error && (
+                  <p className="text-xs font-medium text-rose-500">{error}</p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors"
+                  disabled={sending}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold text-sm transition-colors"
                 >
                   <Send className="w-4 h-4" />
-                  Send Freelance Inquiry
+                  {sending ? 'Sending Inquiry...' : 'Send Freelance Inquiry'}
                 </button>
               </form>
             )}
